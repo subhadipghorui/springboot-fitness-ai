@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: "activityservice"
+  data:
+    mongodb:
+      uri: mongodb://root:secret@localhost:27017/aiactivityfitness
+      database: aiactivityfitness
+server:
+  port: 8082
