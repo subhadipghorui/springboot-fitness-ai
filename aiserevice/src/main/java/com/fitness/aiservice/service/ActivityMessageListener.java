@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ActivityMessageListener {
 
+    private final ActivityAIService activityAIService;
 
     /**
      * topics -> from config properties
@@ -22,5 +23,6 @@ public class ActivityMessageListener {
     @KafkaListener(topics = "${kafka.topic.name}", groupId = "activity-processor-group")
     public void processActivity(Activity activity) {
         log.info("Received activity for processing: {}", activity.getUserId());
+        activityAIService.generateRecommendation(activity);
     }
 }
