@@ -20,6 +20,23 @@ public class GeminiService {
         this.webClient = webClientBuilder.build();
     }
 
+    /**
+     * payload
+     * {
+     *     "contents": [
+     *       {
+     *         "parts": [
+     *           {
+     *             "text": "Explain how AI works in a few words"
+     *           }
+     *         ]
+     *       }
+     *     ]
+     *   }
+     *
+     * @param question
+     * @return
+     */
     public String getRecommendation(String question) {
         Map<String, Object> requestBody = Map.of(
                 "contents", new Object[] {
