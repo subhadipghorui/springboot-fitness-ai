@@ -33,6 +33,6 @@ public class WebClientConfig {
     @Bean
     public WebClient userServiceWebClient(WebClient.Builder webClientBuilder) {
         // Returning a instance
-        return webClientBuilder.baseUrl("http://USERSERVICE").build();
+        return webClientBuilder.baseUrl("http://USER-SERVICE").build();
     }
 }

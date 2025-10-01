@@ -12,6 +12,10 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 @Slf4j
 @RequiredArgsConstructor
 public class UserValidationService {
+
+    /**
+     * spring will inj deps in constructor from the @Bean that we created in WebClientConfig
+     */
     private final WebClient userServiceWebClient;
 
     public boolean validateUser(String userId) {
