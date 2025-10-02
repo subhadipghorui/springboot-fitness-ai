@@ -59,6 +59,17 @@ services:
       - kafka
 
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+    ports:
+      - "8181:8080"
+    networks:
+      - express_microservice_network
+
 volumes:
   mongodb_data:
   kafka_data:

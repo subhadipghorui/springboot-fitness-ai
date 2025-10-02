@@ -11,9 +11,15 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface UserRepository extends JpaRepository<User, String> {
+
+    /**
+     * JPA will auto create function for below method defination
+     * @param email
+     * @return
+     */
     Boolean existsByEmail(String email);
 
-//    Boolean existsByKeycloakId(String userId);
+    Boolean existsByKeycloakId(String userId);
 
     User findByEmail(String email);
 }
